@@ -362,8 +362,9 @@ class Archiver_Cache {
             'fl' => 'timestamp,original,statuscode,mimetype,length'
         ], $services['wayback']['fetch_url']);
 
-        $response = wp_remote_get($api_url, [
-            'timeout' => 30,
+        $response = wp_safe_remote_get($api_url, [
+            'timeout' => 15,
+            'redirection' => 2,
             'sslverify' => true,
             'headers' => [
                 'User-Agent' => 'WP-Archiver/' . ARCHIVER_VERSION . ' (WordPress/' . get_bloginfo('version') . ')'
@@ -418,9 +419,10 @@ class Archiver_Cache {
             'fl' => 'timestamp,original,statuscode'
         ], $services['wenpai']['fetch_url']);
 
-        $response = wp_remote_get($api_url, [
-            'timeout' => 30,
-            'sslverify' => false, // WenPai might use self-signed certificate
+        $response = wp_safe_remote_get($api_url, [
+            'timeout' => 15,
+            'redirection' => 2,
+            'sslverify' => true,
             'headers' => [
                 'User-Agent' => 'WP-Archiver/' . ARCHIVER_VERSION . ' (WordPress/' . get_bloginfo('version') . ')'
             ]

@@ -889,9 +889,10 @@ class Archiver {
         $service_config = $this->services[$service];
         $save_url = $service_config['save_url'] . urlencode($url);
 
-        $response = wp_remote_get($save_url, array(
+        $response = wp_safe_remote_get($save_url, array(
             'timeout' => 15,
-            'sslverify' => ($service !== 'wenpai'), // WenPai might use self-signed certificates
+            'redirection' => 2,
+            'sslverify' => true,
             'headers' => array(
                 'User-Agent' => 'WP-Archiver/' . ARCHIVER_VERSION . ' (WordPress/' . get_bloginfo('version') . ')'
             )
