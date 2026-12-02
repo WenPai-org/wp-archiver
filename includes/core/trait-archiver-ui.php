@@ -221,10 +221,30 @@ trait Archiver_UI_Trait {
 
     // Scripts and styles
     public function register_scripts_and_styles() {
+        $part_scripts = array(
+            'archiver-part-cache-utils'    => 'assets/js/archiver-parts/01-cache-utils.js',
+            'archiver-part-snapshots-api'  => 'assets/js/archiver-parts/02-snapshots-api.js',
+            'archiver-part-ui-controllers' => 'assets/js/archiver-parts/03-ui-controllers.js',
+        );
+
+        $prev_handle = 'jquery';
+        $archiver_deps = array('jquery', 'wp-i18n');
+        foreach ($part_scripts as $handle => $rel_path) {
+            wp_register_script(
+                $handle,
+                ARCHIVER_PLUGIN_DIR_URL . $rel_path,
+                array($prev_handle),
+                ARCHIVER_VERSION,
+                true
+            );
+            $archiver_deps[] = $handle;
+            $prev_handle = $handle;
+        }
+
         wp_register_script(
             'archiver',
             ARCHIVER_PLUGIN_DIR_URL . 'assets/js/archiver.js',
-            array('jquery', 'wp-i18n'),
+            $archiver_deps,
             ARCHIVER_VERSION,
             true
         );
