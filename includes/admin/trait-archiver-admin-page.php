@@ -30,8 +30,6 @@ trait Archiver_Admin_Page_Trait {
         <div class="wrap archiver-admin-wrap">
             <h1><?php echo esc_html(get_admin_page_title()); ?>
                 <span class="archiver-version"><?php printf(esc_html__('Version: %s', 'archiver'), esc_html(ARCHIVER_VERSION)); ?></span>
-                <a href="https://sharecms.com/document/wp-archiver" target="_blank" class="button button-secondary" style="margin-left: 10px;"><?php esc_html_e('Document', 'archiver'); ?></a>
-                <a href="https://sharecms.com/forums/" target="_blank" class="button button-secondary"><?php esc_html_e('Support', 'archiver'); ?></a>
             </h1>
 
             <?php settings_errors('archiver_messages'); ?>
