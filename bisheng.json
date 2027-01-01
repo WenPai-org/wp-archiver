@@ -1,0 +1,13 @@
+{
+  "$schema": "https://bisheng.wenpai.org/schemas/plugin-v1.schema.json",
+  "schemaVersion": 1,
+  "plugin": {
+    "slug": "wp-archiver",
+    "name": "WP Archiver",
+    "version": "2.0.0",
+    "textDomain": "wp-archiver"
+  },
+  "surfaces": {
+    "mode": "backend_only"
+  }
+}

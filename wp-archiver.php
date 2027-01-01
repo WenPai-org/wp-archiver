@@ -276,3 +276,13 @@ add_filter('archiver_queue_limit', function($limit) {
 add_filter('archiver_batch_size', function($size) {
     return get_option('archiver_batch_size', 10);
 });
+
+// Bisheng Open Plugin Editable Contract v1.0 (zero lock-in; lazy path registration only).
+if ( function_exists( 'add_filter' ) ) {
+	add_filter( 'bisheng_plugin_manifests', static function ( $manifests ) {
+		if ( is_array( $manifests ) ) {
+			$manifests['wp-archiver'] = __DIR__ . '/bisheng.json';
+		}
+		return $manifests;
+	} );
+}
